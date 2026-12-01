@@ -56,6 +56,29 @@
 - [x] .github/scripts/validate-winget-ids.ps1
 - [x] .github/scripts/validate-brew-ids.sh
 - [x] .github/scripts/validate-apt-ids.sh
+- [ ] Split CI into fast per-push checks and scheduled full runs
+  - Measured: Docker bootstrap test is ~3.5 of ~4 min per push; macOS dry-run sometimes waits ~15 min for a runner
+  - Cost is not a constraint: public repo, standard runners are free (billed $0; busiest month was 733 min ≈ $9.40 list)
+  - Plan:
+    1. Every push: shell/PS lint, YAML validation, Windows dry-run (~1 min)
+    2. Docker bootstrap test only when `bootstrap/`, `home/.chezmoiscripts/`, `packages/`, or `tests/docker/` change
+    3. macOS dry-run only on macOS-relevant changes (`.sh`/`.zshrc`/brew/alacritty) plus the schedule
+    4. Weekly full run (all jobs) alongside `staleness.yml`, opening an issue on failure
+    5. Gate job treats skipped jobs as passing; this replaces `ci-skip.yml`
+  - Scheduled workflows in public repos auto-disable after 60 days of no repo activity: make sure the weekly run stays alive
+- [ ] Weekly real-install job on fresh runners (real winget/brew installs + `chezmoi apply` twice to check idempotency)
+  - Windows and Linux weekly; macOS monthly or manual
+  - Expect flakiness from large installers; allow skipping known-bad packages in CI
+- [ ] Add secret-leak protection beyond GitHub push protection
+  - Already on: GitHub secret scanning + push protection (provider patterns only)
+  - Plan:
+    1. gitleaks pre-commit hook via `core.hooksPath` (blocks before the commit exists locally)
+    2. gitleaks CI job on every push/PR (catches commits made without the hook)
+    3. Enable `secret_scanning_non_provider_patterns` (generic passwords, private keys) in repo settings
+    4. CI check: every `onepasswordRead` in a `.tmpl` sits inside an `env "CI"` guard, and no
+       non-`.tmpl` file under `home/` contains values that a template would pull from 1Password
+       (catches `chezmoi add`/`re-add` of a rendered file such as `.gitconfig`)
+    5. Bootstrap sets `core.hooksPath` on every clone: `autoCommit`/`autoPush` machines push without review
 
 ## Docs
 - [x] docs/adding-packages.md
@@ -143,3 +166,12 @@
     2. Change CI summarize steps to compare against `ci/` baselines (without `--no-regression`)
     3. `open-issue` job fires when summarize exits 1 (regression vs CI baseline detected)
   - Local baselines in `tests/benchmark/baselines/` stay for local `prompt-al`/`prompt-minimal` comparison
+- [ ] Tell "our change is slower" apart from "runner/tools got slower"
+  - Problem: runner image, starship, and hyperfine versions drift between runs and noise is high
+    (macOS git dir 43.9 ±14.3 ms), so a worse number vs any stored baseline is ambiguous
+  - Plan:
+    1. In each bench job, also benchmark the parent commit (`git worktree add` of `HEAD^`) on the same runner
+    2. Add a head-vs-parent comparison to `summarize.py`: head slower → our change; both slower → re-baseline
+    3. Record `hyperfine_version` and runner image (`ImageOS`/`ImageVersion`) in the results JSON
+  - Roughly doubles bench job time; bench only runs on starship/profile/zshrc changes
+  - Could replace the stored-baseline plan above for regression detection

@@ -1,17 +1,17 @@
 {
     "$help": "https://aka.ms/terminal-documentation",
     "$schema": "https://aka.ms/terminal-profiles-schema",
-    "actions": 
+    "actions":
     [
         {
-            "command": 
+            "command":
             {
                 "action": "closeTab"
             },
             "id": "User.closeTab.0"
         },
         {
-            "command": 
+            "command":
             {
                 "action": "globalSummon",
                 "desktop": "toCurrent",
@@ -21,6 +21,14 @@
                 "toggleVisibility": true
             },
             "id": "User.globalSummon.2BB56DE6"
+        },
+        {
+            "command":
+            {
+                "action": "sendInput",
+                "input": "\u001b\r"
+            },
+            "id": "User.sendInput.8F63D3A9"
         }
     ],
     "centerOnLaunch": true,
@@ -29,9 +37,17 @@
     "copyOnSelect": false,
     "defaultProfile": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
     "disableAnimations": true,
-    "firstWindowPreference": "persistedWindowLayout",
-    "keybindings": 
+    "firstWindowPreference": "persistedLayoutAndContent",
+    "keybindings":
     [
+        {
+            "id": "User.sendInput.8F63D3A9",
+            "keys": "shift+enter"
+        },
+        {
+            "id": "Terminal.DuplicatePaneAuto",
+            "keys": "alt+shift+d"
+        },
         {
             "id": "Terminal.OpenNewTab",
             "keys": "ctrl+t"
@@ -57,10 +73,6 @@
             "keys": "ctrl+shift+f"
         },
         {
-            "id": "Terminal.DuplicatePaneAuto",
-            "keys": "alt+shift+d"
-        },
-        {
             "id": "User.closeTab.0",
             "keys": "ctrl+w"
         },
@@ -69,20 +81,20 @@
             "keys": "win+`"
         }
     ],
-    "newTabMenu": 
+    "newTabMenu":
     [
         {
             "type": "remainingProfiles"
         }
     ],
-    "profiles": 
+    "profiles":
     {
-        "defaults": 
+        "defaults":
         {
             "colorScheme": "One Half Dark",
             "cursorColor": "#57BAFB",
             "cursorShape": "bar",
-            "font": 
+            "font":
             {
                 "face": "JetBrainsMono Nerd Font",
                 "size": {{ if .is_work }}12{{ else }}13{{ end }}
@@ -93,7 +105,7 @@
             "scrollbarState": "hidden",
             "useAcrylic": true
         },
-        "list": 
+        "list":
         [
             {
                 "commandline": "pwsh.exe -NoLogo",
@@ -127,7 +139,7 @@
             }{{ end }}
         ]
     },
-    "schemes": 
+    "schemes":
     [
         {
             "background": "#001B26",

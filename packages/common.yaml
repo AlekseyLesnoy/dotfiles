@@ -72,5 +72,6 @@ winget:
     - id: davidegiacometti.EdgeFavoritesForCmdPal
     - id: sharkdp.hyperfine
     - id: cjpais.Handy
+    - id: VideoLAN.VLC
   remove:
     - id: Microsoft.OneDrive   # Flagged (not auto-removed) on non-work machines
