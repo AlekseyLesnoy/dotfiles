@@ -2,8 +2,13 @@
 # chezmoi run_onchange_ script: install packages via winget
 # Re-runs only when package YAML files change.
 #
-# Packages hash: {{ include "../packages/common.yaml" | sha256sum }}
-# Profile hash:  {{ include (printf "../packages/%s.yaml" .profile) | sha256sum }}
+# common.yaml hash: {{ include "../packages/common.yaml" | sha256sum }}
+{{- if .is_work }}
+# work.yaml hash:   {{ include "../packages/work.yaml" | sha256sum }}
+{{- end }}
+{{- if .is_gaming }}
+# gaming.yaml hash: {{ include "../packages/gaming.yaml" | sha256sum }}
+{{- end }}
 #Requires -Version 7.0
 
 $ErrorActionPreference = 'Stop'
@@ -46,13 +51,13 @@ function Install-FromYaml {
 # ─── Main ─────────────────────────────────────────────────────────────────────
 Write-Log "Installing packages for profile: $Profile_"
 
-# Install common packages
 Install-FromYaml (Join-Path $PackagesDir "common.yaml")
-
-# Install profile-specific packages
-if ($Profile_ -ne "common") {
-    Install-FromYaml (Join-Path $PackagesDir "$Profile_.yaml")
-}
+{{- if .is_work }}
+Install-FromYaml (Join-Path $PackagesDir "work.yaml")
+{{- end }}
+{{- if .is_gaming }}
+Install-FromYaml (Join-Path $PackagesDir "gaming.yaml")
+{{- end }}
 
 # Refresh PATH after installs
 $env:PATH = [System.Environment]::GetEnvironmentVariable('PATH', 'Machine') + ';' +

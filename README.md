@@ -63,17 +63,17 @@ irm https://raw.githubusercontent.com/AlekseyLesnoy/dotfiles/main/bootstrap/boot
 
 ## Machine Profiles
 
-Three profiles are available, selected at first run via `chezmoi init` prompt:
+`common` always installs. `work` and `gaming` are add-ons chosen by yes/no prompts at `chezmoi init`, and can be combined:
 
-| Profile    | Description                                        |
-|------------|----------------------------------------------------|
-| `common`   | Developer baseline — all machines                  |
-| `gaming`   | Common + gaming tools (Steam, game launchers)      |
-| `work`     | Common + work tools (corp VPN, extra git identity) |
+| Add-on     | Flag        | Adds                                       |
+|------------|-------------|--------------------------------------------|
+| (none)     |             | Developer baseline, all machines           |
+| `work`     | `is_work`   | Work tools (corp VPN, extra git identity)  |
+| `gaming`   | `is_gaming` | Gaming tools (Steam, game launchers)       |
 
-To switch profile after initial setup:
+To change add-ons after initial setup:
 ```bash
-chezmoi edit-config   # Edit data.profile
+chezmoi edit-config   # Set data.is_work / data.is_gaming
 chezmoi apply
 ```
 

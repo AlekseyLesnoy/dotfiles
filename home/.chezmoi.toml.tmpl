@@ -1,20 +1,27 @@
-{{- $profile := "common" -}}
+{{- $isWork := false -}}
+{{- $isGaming := false -}}
 {{- $hostname := .chezmoi.hostname -}}
 {{- $email := "user@example.com" -}}
 {{- $hasLocalRepo := false -}}
 
 {{- if not (env "CI") -}}
-{{-   $profile       = promptStringOnce . "profile" "Machine profile (common/gaming/work)" -}}
+{{-   $isWork       = promptBoolOnce . "is_work" "Add work profile? (packages/work.yaml)" -}}
+{{-   $isGaming     = promptBoolOnce . "is_gaming" "Add gaming profile? (packages/gaming.yaml)" -}}
 {{-   $email        = onepasswordRead "op://Personal/github.com/login" -}}
 {{-   $hasLocalRepo = promptBoolOnce . "has_local_repo" "Has local dotfiles repo clone? (skips autoCommit/autoPush)" -}}
 {{- end -}}
 
+{{- /* Display label only, e.g. "common+work+gaming". Logic uses is_work/is_gaming. */ -}}
+{{- $profiles := list "common" -}}
+{{- if $isWork }}{{ $profiles = append $profiles "work" }}{{ end -}}
+{{- if $isGaming }}{{ $profiles = append $profiles "gaming" }}{{ end -}}
+
 [data]
-  profile        = {{ $profile    | quote }}
+  profile        = {{ join "+" $profiles | quote }}
   hostname       = {{ $hostname   | quote }}
   email          = {{ $email      | quote }}
-  is_work        = {{ eq $profile "work" }}
-  is_gaming      = {{ eq $profile "gaming" }}
+  is_work        = {{ $isWork }}
+  is_gaming      = {{ $isGaming }}
   has_local_repo = {{ $hasLocalRepo }}
 
 [onepassword]

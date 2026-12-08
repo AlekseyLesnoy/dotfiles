@@ -23,7 +23,7 @@ if ($env:CI) {
 
 # ─── Vault selection based on profile ────────────────────────────────────────
 $profile_ = "{{ .profile }}"
-$vault = if ($profile_ -eq 'work') { 'Kobo' } else { 'Personal' }
+$vault = '{{ if .is_work }}Kobo{{ else }}Personal{{ end }}'
 Write-Log "Profile: $profile_ — storing keys in vault: $vault"
 
 # ─── Check if BitLocker is available ─────────────────────────────────────────

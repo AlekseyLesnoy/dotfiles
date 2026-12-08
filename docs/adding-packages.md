@@ -18,9 +18,11 @@ This guide explains how to add, update, remove, and upgrade packages from the do
 ```
 packages/
 ├── common.yaml   # Installed on every machine
-├── gaming.yaml   # Installed when profile = gaming (in addition to common)
-└── work.yaml     # Installed when profile = work (in addition to common)
+├── gaming.yaml   # Added when is_gaming = true
+└── work.yaml     # Added when is_work = true
 ```
+
+Profiles stack: `common` always installs, `work` and `gaming` are independent add-ons.
 
 [↑ Back to top](#table-of-contents)
 
@@ -131,13 +133,11 @@ brew upgrade
 
 ## Profile-specific packages
 
-`gaming.yaml` and `work.yaml` are **additive** — they extend `common.yaml`, not replace it.
-Both files are applied when the matching profile is active:
+`gaming.yaml` and `work.yaml` are **additive** add-ons to `common.yaml`. Turn on either or both:
 
 ```bash
-# Switch to gaming profile
-chezmoi edit-config   # Edit data.profile = "gaming"
-chezmoi apply         # gaming.yaml is now applied in addition to common.yaml
+chezmoi edit-config   # Set data.is_gaming = true (and/or data.is_work = true)
+chezmoi apply         # installs the newly enabled YAML on top of common.yaml
 ```
 
 [↑ Back to top](#table-of-contents)

@@ -60,7 +60,7 @@ For dotfile edits, steps 1–2 are enough before committing; CI runs the rest.
 
 ### How the pieces connect
 
-Bootstrap installs prerequisites (git, pwsh7, 1password-cli, yq, chezmoi), then hands off to `chezmoi init --apply`. `.chezmoiroot` points chezmoi at `home/`. `home/.chezmoi.toml.tmpl` prompts for `profile` and `has_local_repo` and reads `email` from 1Password, then chezmoi applies `home/` to `~/`.
+Bootstrap installs prerequisites (git, pwsh7, 1password-cli, yq, chezmoi), then hands off to `chezmoi init --apply`. `.chezmoiroot` points chezmoi at `home/`. `home/.chezmoi.toml.tmpl` prompts for `is_work`, `is_gaming` and `has_local_repo` and reads `email` from 1Password, then chezmoi applies `home/` to `~/`.
 
 After applying dotfiles, chezmoi runs `home/.chezmoiscripts/` in numeric prefix order. `home/.chezmoiignore` splits them by OS: `.ps1` scripts run only on Windows, `.sh` scripts only on macOS/Linux — a new step needs a script per platform it should run on.
 
@@ -80,7 +80,7 @@ Available in all `.tmpl` files: `.profile`, `.hostname`, `.email`, `.is_work`, `
 
 ### Machine profiles
 
-`common` packages install on every machine; the chosen profile (`gaming` or `work`) adds its own `packages/<profile>.yaml` on top.
+`common` packages install on every machine. `is_work` and `is_gaming` are independent flags that stack `packages/work.yaml` and `packages/gaming.yaml` on top. `.profile` is a display-only label (e.g. `common+work+gaming`); branch on the flags, never on `.profile`.
 
 ### Package management pattern
 

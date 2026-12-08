@@ -120,12 +120,14 @@ Open a new Windows Terminal (installed by chezmoi). The PowerShell 7 profile sho
 During `chezmoi init`, you will be prompted:
 
 ```
-Machine profile (common/gaming/work):
+Add work profile? (packages/work.yaml)
+Add gaming profile? (packages/gaming.yaml)
 ```
 
-- `common` — developer baseline, suitable for most machines
-- `gaming` — adds Steam, Epic Games Launcher, Discord, etc.
-- `work` — adds AWS CLI, kubectl, Slack, Zoom, work git identity
+`common` (developer baseline) always installs. Answer yes to stack add-ons:
+
+- work: kubectl, Helm, Terraform, Slack, Zoom, work git identity
+- gaming: Steam, Discord, SteelSeries GG, etc.
 
 Hostname is auto-detected from the machine name. Email is pulled from 1Password (`op://Personal/github.com/login`).
 
@@ -137,7 +139,7 @@ Hostname is auto-detected from the machine name. Email is pulled from 1Password 
 
 ```bash
 chezmoi edit-config
-# Edit:  profile = "gaming"
+# Set:  is_gaming = true   (and/or is_work = true)
 chezmoi apply
 ```
 
