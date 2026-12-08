@@ -7,7 +7,6 @@ brew:
   taps:
     - hashicorp/tap
   formulae:
-    - awscli
     - kubectl
     - helm
     - hashicorp/tap/terraform
@@ -21,12 +20,10 @@ brew:
 
 apt:
   packages:
-    - awscli
     - kubectl
 
 winget:
   packages:
-    - id: Amazon.AWSCLI
     - id: Kubernetes.kubectl
     - id: Helm.Helm
     - id: Hashicorp.Terraform
