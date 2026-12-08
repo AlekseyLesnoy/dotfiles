@@ -131,6 +131,8 @@ Add gaming profile? (packages/gaming.yaml)
 
 Non-work machines also get `packages/personal.yaml` (e.g. Dropbox) automatically.
 
+On Windows, the first `chezmoi apply` opens a picker for optional packages from the enabled YAMLs (e.g. HWiNFO, CapFrameX). Everything starts ticked; untick what this machine doesn't need. See [Optional packages](adding-packages.md#optional-packages).
+
 Hostname is auto-detected from the machine name. Email is pulled from 1Password (`op://Personal/github.com/login`).
 
 [↑ Back to top](#table-of-contents)

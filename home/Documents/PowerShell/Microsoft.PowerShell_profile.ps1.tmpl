@@ -97,6 +97,35 @@ function Set-DotfilesProfile {
 }
 Set-Alias -Name dotfiles-set-profile -Value Set-DotfilesProfile
 
+# Renders the chezmoi package install script and runs it in this session with the given env flag set
+function Invoke-DotfilesPackageScript {
+    param([string]$Flag)
+    $tmpl = Join-Path (chezmoi source-path) '.chezmoiscripts\run_onchange_20-install-packages.ps1.tmpl'
+    $script = Join-Path $env:TEMP 'dotfiles-packages.ps1'
+    # chezmoi writes UTF-8; read it as UTF-8, not the console code page
+    $prevEncoding = [Console]::OutputEncoding
+    [Console]::OutputEncoding = [Text.Encoding]::UTF8
+    try { Get-Content $tmpl -Raw | chezmoi execute-template | Set-Content $script }
+    finally { [Console]::OutputEncoding = $prevEncoding }
+    Set-Item "Env:$Flag" '1'
+    try { & $script }
+    finally { Remove-Item "Env:$Flag"; Remove-Item $script }
+}
+
+# Preview the package install: lists what would be installed, installs nothing
+function Show-DotfilesPackagePlan { Invoke-DotfilesPackageScript DOTFILES_PACKAGES_PLAN 6>&1 | Where-Object { "$_" -notmatch 'SKIP:' } }
+Set-Alias -Name dotfiles-packages -Value Show-DotfilesPackagePlan
+
+# Re-pick optional packages, then let chezmoi rerun the install (scripts only, no 1Password)
+function Select-DotfilesOptionalPackages {
+    $src = Join-Path (chezmoi source-path) '..'
+    $yaml = @('common'{{ if .is_work }}, 'work'{{ else }}, 'personal'{{ end }}{{ if .is_gaming }}, 'gaming'{{ end }}) |
+        ForEach-Object { Join-Path $src "packages\$_.yaml" }
+    & (Join-Path $src 'scripts\pick-optional-packages.ps1') -YamlFiles $yaml
+    if ($LASTEXITCODE -eq 0) { chezmoi apply --include scripts }
+}
+Set-Alias -Name dotfiles-pick -Value Select-DotfilesOptionalPackages
+
 # ─── Starting directory ────────────────────────────────────────────────────
 # If no launcher set a directory (fell back to System32), go home.
 # Launchers like Total Commander pass their panel directory, which is preserved.

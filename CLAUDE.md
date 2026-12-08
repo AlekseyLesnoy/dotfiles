@@ -88,6 +88,8 @@ Packages live in `packages/*.yaml`, one section per package manager (`brew` taps
 
 Packages are never auto-removed. To remove one: uninstall manually, then delete it from the YAML. Items under `remove:` are reported as manual action items.
 
+Winget entries carry `desc` and `url` fields; brew/apt entries carry a `# desc, url` comment. Winget entries with `optional: true` install only if picked. `scripts/pick-optional-packages.ps1` (outside `home/`, so not deployed) is run by the Windows install script when an optional package has no saved answer, and by `dotfiles-pick`. Picks live in `~/.config/dotfiles/optional-packages.txt`, not chezmoi data: chezmoi's built-in prompts can't be styled and template commands get no keyboard input.
+
 ### Secrets
 
 All secrets use `onepasswordRead "op://..."` in `.tmpl` files, guarded for CI:

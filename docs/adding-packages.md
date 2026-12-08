@@ -11,6 +11,7 @@ This guide explains how to add, update, remove, and upgrade packages from the do
 - [Removing a package (flagged removal)](#removing-a-package-flagged-removal)
 - [Upgrading packages](#upgrading-packages)
 - [Profile-specific packages](#profile-specific-packages)
+- [Optional packages](#optional-packages)
 - [Staleness checks](#staleness-checks)
 
 ## Package file locations
@@ -61,22 +62,28 @@ winget show --id <exact-id> --exact
 
 Edit `packages/common.yaml`, `packages/personal.yaml`, `packages/gaming.yaml`, or `packages/work.yaml`.
 
+Every package gets a short description and a homepage link: `desc` and `url` fields on winget entries, a `# desc, url` comment on brew and apt entries.
+
 **Example — adding `ripgrep` to common:**
 ```yaml
 brew:
   formulae:
-    - ripgrep    # ← add here
+    - ripgrep    # fast recursive grep, https://github.com/BurntSushi/ripgrep
 
 apt:
   packages:
-    - ripgrep    # ← add here (same name on Ubuntu)
+    - ripgrep    # fast recursive grep, https://github.com/BurntSushi/ripgrep
 
 winget:
   packages:
-    - id: BurntSushi.ripgrep.MSVC   # ← add here (exact winget ID)
+    - id: BurntSushi.ripgrep.MSVC   # exact winget ID
+      desc: Fast recursive grep
+      url: https://github.com/BurntSushi/ripgrep
 ```
 
 ### 3. Apply the change
+
+To see which packages would actually be installed on this machine (Windows), run `dotfiles-packages`. It runs the install script in plan mode and prints `WOULD INSTALL` lines without installing anything. `chezmoi diff` only shows the script text.
 
 The `run_onchange_20-install-packages` scripts embed a SHA hash of the YAML files.
 When the YAML changes, chezmoi detects the hash change and re-runs the install script automatically:
@@ -140,6 +147,32 @@ brew upgrade
 chezmoi edit-config   # Set data.is_gaming = true (and/or data.is_work = true)
 chezmoi apply         # installs the newly enabled YAML on top of common.yaml
 ```
+
+[↑ Back to top](#table-of-contents)
+
+---
+
+## Optional packages
+
+Winget packages marked `optional: true` are not installed by default. The first `chezmoi apply` on a machine opens a picker (`scripts/pick-optional-packages.ps1`) listing the optional packages from the enabled YAMLs, grouped by file, with each `desc` next to the ID. It has search, `ctrl+a` to select all, and sizes itself to the terminal:
+
+```yaml
+winget:
+  packages:
+    - id: CXWorld.CapFrameX
+      optional: true
+      desc: Frametime capture and FPS benchmarking for games
+      url: https://www.capframex.com
+```
+
+Picks are saved per machine in `~/.config/dotfiles/optional-packages.txt`, one ID per line, with `!` marking ones you said no to. Later runs don't ask again, except about optional packages added to the YAMLs since (marked `new`). On the first run everything is ticked, so you only untick what you don't want.
+
+```powershell
+dotfiles-pick       # re-pick, then install newly ticked packages (unticking never uninstalls)
+dotfiles-packages   # preview what would install
+```
+
+`chezmoi apply` lists optional packages you haven't picked. Optional packages are winget only. If there's no interactive console (e.g. CI), the picker is skipped and only previously saved picks install.
 
 [↑ Back to top](#table-of-contents)
 
