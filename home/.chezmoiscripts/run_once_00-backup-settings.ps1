@@ -116,7 +116,13 @@ foreach ($file in $filesToBackup) {
 $ptDir = "$env:LOCALAPPDATA\Microsoft\PowerToys"
 if (Test-Path $ptDir) {
     $ptBackupDir = Join-Path $FilesBackupDir "PowerToys"
-    Copy-Item $ptDir $ptBackupDir -Recurse -Force
+    # *-lock files are empty mutexes PowerToys holds exclusively; nothing to back up.
+    foreach ($f in Get-ChildItem $ptDir -Recurse -File | Where-Object Name -notlike '*-lock') {
+        $dest = Join-Path $ptBackupDir $f.FullName.Substring($ptDir.Length + 1)
+        New-Item -ItemType Directory -Path (Split-Path $dest) -Force | Out-Null
+        try { Copy-Item $f.FullName $dest -Force -ErrorAction Stop }
+        catch { Write-Warning "Could not back up $($f.FullName): $($_.Exception.Message)" }
+    }
     Write-Log "Backed up: $ptDir"
 }
 
