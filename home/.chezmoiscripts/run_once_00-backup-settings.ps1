@@ -100,7 +100,8 @@ $filesToBackup = @(
     "$env:USERPROFILE\.config\starship.toml",
     "$env:APPDATA\GHISLER\wincmd.ini",
     "$env:APPDATA\GHISLER\DEFAULT.BAR",
-    "$env:APPDATA\GHISLER\lsplugin.ini"
+    "$env:APPDATA\GHISLER\lsplugin.ini",
+    "$env:APPDATA\Greenshot\Greenshot.ini"
 )
 
 foreach ($file in $filesToBackup) {

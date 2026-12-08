@@ -110,6 +110,7 @@ When `has_local_repo = true`, `autoCommit`/`autoPush` are disabled. On the Windo
 
 - **App-saved settings drift.** Apps like Windows Terminal rewrite their own `settings.json`. To capture a change made in the app's UI, run `chezmoi diff <target>` and copy it into the template, keeping the key order and layout the app saves so the next save does not show up as a diff.
 - **`create_` files land once.** PowerToys, Total Commander, and Command Palette configs are `create_` files: editing them in the repo changes new machines only, never an existing one.
+- **`modify_` for apps that rewrite their whole config.** Greenshot's `modify_Greenshot.ini` sets only the listed keys on every apply and keeps the rest, so synced settings reach existing machines without diff noise from runtime state. `run_onchange_after_26` restarts Greenshot when they change, since it only reads the ini at start.
 - **Nerd Font glyphs** go in TOML as `\uXXXX` / `\UXXXXXXXX` escapes, not raw characters — raw private-use glyphs get silently lost in editors and tools.
 
 ## CI

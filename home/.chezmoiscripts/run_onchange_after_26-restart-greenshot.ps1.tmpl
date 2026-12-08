@@ -1,0 +1,24 @@
+# home/.chezmoiscripts/run_onchange_after_26-restart-greenshot.ps1.tmpl
+# chezmoi run_onchange_after_ script: restart Greenshot after its synced settings change.
+# Greenshot only reads Greenshot.ini at start and writes its in-memory settings back on exit,
+# so without a restart it would undo the change chezmoi just made.
+#
+# settings hash: {{ include "AppData/Roaming/Greenshot/modify_Greenshot.ini" | sha256sum }}
+#Requires -Version 7.0
+
+$ErrorActionPreference = 'Stop'
+
+function Write-Log { param([string]$Msg) Write-Host "[greenshot] $Msg" }
+
+$procs = @(Get-Process -Name Greenshot -ErrorAction SilentlyContinue)
+if ($procs.Count -eq 0) {
+    Write-Log "SKIP: Greenshot not running; it picks up the settings at next start"
+    exit 0
+}
+
+$exe = $procs[0].Path
+# Kill (not close) so Greenshot doesn't save its old settings over the new file
+$procs | Stop-Process -Force
+Start-Sleep -Seconds 1
+Start-Process $exe
+Write-Log "Restarted Greenshot to load the new settings"
