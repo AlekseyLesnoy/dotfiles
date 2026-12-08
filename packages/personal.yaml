@@ -7,7 +7,7 @@ brew:
   taps: []
   formulae: []
   casks:
-    - dropbox
+    - dropbox   # cloud file sync, https://www.dropbox.com
 
 apt:
   packages: []
@@ -15,4 +15,54 @@ apt:
 winget:
   packages:
     - id: Dropbox.Dropbox
+      desc: Cloud file sync
+      url: https://www.dropbox.com
+    - id: Synology.Assistant
+      desc: Finds and sets up Synology NAS on the LAN, Wake on LAN
+      url: https://www.synology.com
+    - id: StefanMalzner.Franz
+      desc: Messaging apps (WhatsApp, Messenger, etc.) in one window
+      url: https://meetfranz.com
+    - id: Transmission.Transmission
+      desc: BitTorrent client
+      url: https://transmissionbt.com
+    - id: Insta360.Link.Controller
+      desc: Settings and AI tracking for the Insta360 Link webcam
+      url: https://www.insta360.com/download/insta360-link
+    - id: XPFCS9QJBKTHVZ   # Microsoft Store ID
+      desc: Spark Mail, email client
+      url: https://sparkmailapp.com
+    # optional: true = offered at `chezmoi init`, installed only if picked
+    - id: QPDF.QPDF
+      optional: true
+      desc: PDF command-line tool, used by irish-tax
+      url: https://qpdf.sourceforge.io
+    - id: UB-Mannheim.TesseractOCR
+      optional: true
+      desc: OCR engine, used by irish-tax
+      url: https://github.com/UB-Mannheim/tesseract/wiki
+    - id: AnyDesk.AnyDesk
+      optional: true
+      desc: Remote desktop client
+      url: https://anydesk.com
+    - id: Seagate.SeaTools
+      optional: true
+      desc: Drive health and SMART diagnostics
+      url: https://www.seagate.com/support/downloads/seatools/
+    - id: REALiX.HWiNFO
+      optional: true
+      desc: Hardware info and sensor monitoring (temps, clocks)
+      url: https://www.hwinfo.com
+    - id: Maxon.CinebenchR23
+      optional: true
+      desc: CPU benchmark
+      url: https://www.maxon.net/en/cinebench
+    - id: OpenRGB.OpenRGB
+      optional: true
+      desc: Vendor-neutral RGB lighting control
+      url: https://openrgb.org
+    - id: WhirlwindFX.SignalRgb
+      optional: true
+      desc: RGB lighting sync across devices
+      url: https://www.signalrgb.com
   remove: []

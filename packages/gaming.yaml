@@ -7,7 +7,7 @@ brew:
   taps: []
   formulae: []
   casks:
-    - steam
+    - steam   # game store and launcher, https://store.steampowered.com
 
 apt:
   packages: []
@@ -15,6 +15,39 @@ apt:
 winget:
   packages:
     - id: Valve.Steam
+      desc: Game store and launcher
+      url: https://store.steampowered.com
     - id: Discord.Discord
+      desc: Voice and text chat
+      url: https://discord.com
     - id: SteelSeries.GG
+      desc: SteelSeries peripheral settings
+      url: https://steelseries.com/gg
+    - id: Logitech.GHUB
+      desc: Logitech G peripheral settings
+      url: https://www.logitechg.com/innovation/g-hub.html
+    - id: Blizzard.BattleNet
+      desc: Blizzard game launcher
+      url: https://download.battle.net/en-us/desktop
+    # optional: true = offered at `chezmoi init`, installed only if picked
+    - id: Highresolution.X-MouseButtonControl
+      optional: true
+      desc: Per-app mouse remapping, scroll-wheel rapid click in PoE
+      url: https://www.highrez.co.uk/downloads/XMouseButtonControl.htm
+    - id: FACEITLTD.FACEITClient
+      optional: true
+      desc: FACEIT competitive matchmaking, pick with FACEIT AC
+      url: https://www.faceit.com
+    - id: FACEITLTD.FACEITAC
+      optional: true
+      desc: FACEIT anti-cheat (kernel driver), required by FACEIT
+      url: https://www.faceit.com
+    - id: Overwolf.CurseForge
+      optional: true
+      desc: Game addon and mod manager
+      url: https://www.curseforge.com
+    - id: CXWorld.CapFrameX
+      optional: true
+      desc: Frametime capture and FPS benchmarking for games
+      url: https://www.capframex.com
   remove: []

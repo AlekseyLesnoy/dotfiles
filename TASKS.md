@@ -104,10 +104,11 @@
 
 ## Packages to consider adding
 
-- [ ] Add WinMerge (`winget install winmerge.winmerge`) to packages — decide profile (common vs work)
+- [ ] Add WinMerge (`WinMerge.WinMerge`) to common.yaml as an optional package
 - [x] Add cjpais.Handy (`winget install cjpais.Handy`) to packages/common.yaml — already added 2026-03-28
-- [ ] X-Mouse Button Control (`Highresolution.X-MouseButtonControl`) for Path of Exile rapid clicking: add to gaming.yaml, recreate the PoE app profile (none saved: `XMBCSettings.xml` has 0 app profiles, no `.xmbcp` exports), then capture `%APPDATA%\Highresolution Enterprises\XMouseButtonControl\XMBCSettings.xml` as a `create_` file
-- [ ] Review installed-but-unmanaged winget apps (`winget export` vs packages/*.yaml) and bring over what fits
+- [ ] X-Mouse Button Control (optional in gaming.yaml): recreate the PoE scroll-wheel rapid-click app profile (none saved: `XMBCSettings.xml` has 0 app profiles, no `.xmbcp` exports), then capture `%APPDATA%\Highresolution Enterprises\XMouseButtonControl\XMBCSettings.xml` as a `create_` file
+- [x] Review installed-but-unmanaged winget apps (`winget export` vs packages/*.yaml) and bring over what fits
+- [ ] Uninstall support: install script runs `winget uninstall` for `remove:` entries (with confirmation, plus `WOULD UNINSTALL` in `dotfiles-packages`); unpicked optional packages stay reminder-only
 
 ## Pending
 - [ ] Install and integrate mise (runtime version manager)

@@ -3,75 +3,152 @@ meta:
 
 brew:
   formulae:
-    - git
-    - chezmoi
-    - starship
-    - zsh
-    - neovim
-    - ripgrep
-    - fd
-    - bat
-    - eza
-    - fzf
-    - jq
-    - yq
-    - direnv
-    - gh
-    - zinit
-    - hyperfine
+    - git           # version control, https://git-scm.com
+    - chezmoi       # dotfiles manager, https://chezmoi.io
+    - starship      # cross-shell prompt, https://starship.rs
+    - zsh           # shell, https://www.zsh.org
+    - neovim        # terminal text editor, https://neovim.io
+    - ripgrep       # fast recursive grep, https://github.com/BurntSushi/ripgrep
+    - fd            # fast find alternative, https://github.com/sharkdp/fd
+    - bat           # cat with syntax highlighting, https://github.com/sharkdp/bat
+    - eza           # modern ls, https://eza.rocks
+    - fzf           # fuzzy finder, https://junegunn.github.io/fzf/
+    - jq            # JSON processor, https://jqlang.github.io/jq/
+    - yq            # YAML/JSON processor, https://github.com/mikefarah/yq
+    - direnv        # per-directory env vars, https://direnv.net
+    - gh            # GitHub CLI, https://cli.github.com
+    - zinit         # zsh plugin manager, https://github.com/zdharma-continuum/zinit
+    - hyperfine     # command benchmarking, https://github.com/sharkdp/hyperfine
   casks:
-    - 1password
-    - visual-studio-code
-    - font-jetbrains-mono-nerd-font
-    - font-monaspace-nerd-font
-    - font-caskaydia-cove-nerd-font
-    - font-fira-code-nerd-font
-    - font-im-writing-nerd-font
-    - alacritty
-    - notion
-    - google-chrome
+    - 1password                       # password manager, https://1password.com
+    - visual-studio-code              # code editor, https://code.visualstudio.com
+    - font-jetbrains-mono-nerd-font   # Nerd Font, https://www.nerdfonts.com
+    - font-monaspace-nerd-font        # Nerd Font, https://www.nerdfonts.com
+    - font-caskaydia-cove-nerd-font   # Nerd Font, https://www.nerdfonts.com
+    - font-fira-code-nerd-font        # Nerd Font, https://www.nerdfonts.com
+    - font-im-writing-nerd-font       # Nerd Font, https://www.nerdfonts.com
+    - alacritty                       # GPU terminal emulator, https://alacritty.org
+    - notion                          # notes and docs workspace, https://www.notion.com
+    - google-chrome                   # web browser, https://www.google.com/chrome/
 
 apt:
   packages:
-    - git
-    - zsh
-    - neovim
-    - ripgrep
-    - fd-find
-    - bat
-    - fzf
-    - jq
-    - direnv
-    - build-essential
-    - curl
-    - wget
-    - unzip
+    - git               # version control, https://git-scm.com
+    - zsh               # shell, https://www.zsh.org
+    - neovim            # terminal text editor, https://neovim.io
+    - ripgrep           # fast recursive grep, https://github.com/BurntSushi/ripgrep
+    - fd-find           # fast find alternative, https://github.com/sharkdp/fd
+    - bat               # cat with syntax highlighting, https://github.com/sharkdp/bat
+    - fzf               # fuzzy finder, https://junegunn.github.io/fzf/
+    - jq                # JSON processor, https://jqlang.github.io/jq/
+    - direnv            # per-directory env vars, https://direnv.net
+    - build-essential   # gcc, make and C headers, https://packages.ubuntu.com/build-essential
+    - curl              # HTTP client, https://curl.se
+    - wget              # file downloader, https://www.gnu.org/software/wget/
+    - unzip             # zip extractor, https://infozip.sourceforge.net
 
 winget:
   packages:
     - id: Git.Git
+      desc: Version control, includes Git Bash
+      url: https://gitforwindows.org
     - id: Neovim.Neovim
+      desc: Terminal text editor
+      url: https://neovim.io
     - id: Microsoft.VisualStudioCode
+      desc: Code editor
+      url: https://code.visualstudio.com
     - id: Starship.Starship
+      desc: Cross-shell prompt
+      url: https://starship.rs
     - id: AgileBits.1Password
+      desc: Password manager
+      url: https://1password.com
     - id: AgileBits.1Password.CLI
+      desc: 1Password CLI (op), used for secrets in templates
+      url: https://developer.1password.com/docs/cli/
     - id: Microsoft.WindowsTerminal
+      desc: Tabbed terminal
+      url: https://github.com/microsoft/terminal
     - id: twpayne.chezmoi
+      desc: Dotfiles manager that runs this repo
+      url: https://chezmoi.io
     - id: MikeFarah.yq
+      desc: YAML/JSON processor, reads these package files
+      url: https://github.com/mikefarah/yq
     - id: DEVCOM.JetBrainsMonoNerdFont
+      desc: JetBrains Mono with Nerd Font icons
+      url: https://www.nerdfonts.com
     - id: sharkdp.bat
+      desc: cat with syntax highlighting
+      url: https://github.com/sharkdp/bat
     - id: eza-community.eza
+      desc: Modern ls
+      url: https://eza.rocks
     - id: junegunn.fzf
+      desc: Fuzzy finder
+      url: https://junegunn.github.io/fzf/
     - id: GitHub.cli
+      desc: GitHub CLI (gh)
+      url: https://cli.github.com
     - id: Microsoft.PowerShell
+      desc: PowerShell 7
+      url: https://github.com/PowerShell/PowerShell
     - id: Notion.Notion
+      desc: Notes and docs workspace
+      url: https://www.notion.com
     - id: Google.Chrome.EXE
+      desc: Web browser
+      url: https://www.google.com/chrome/
     - id: Ghisler.TotalCommander
+      desc: Two-pane file manager
+      url: https://www.ghisler.com
     - id: Microsoft.PowerToys
+      desc: Windows utilities (FancyZones, Command Palette, ZoomIt)
+      url: https://github.com/microsoft/PowerToys
     - id: 15722UsefulApp.WorkspaceLauncherForVSCode
+      desc: Command Palette extension, opens VS Code workspaces
+      url: https://github.com/tanchekwei/VisualStudioCodeForCommandPalette
     - id: davidegiacometti.EdgeFavoritesForCmdPal
+      desc: Command Palette extension, opens Edge favorites
+      url: https://github.com/davidegiacometti/CmdPal-Extensions
     - id: sharkdp.hyperfine
+      desc: Command benchmarking, used for prompt benchmarks
+      url: https://github.com/sharkdp/hyperfine
     - id: cjpais.Handy
+      desc: Offline speech-to-text
+      url: https://github.com/cjpais/Handy
     - id: VideoLAN.VLC
+      desc: Media player
+      url: https://www.videolan.org/vlc/
+    - id: Axosoft.GitKraken
+      desc: Git GUI client
+      url: https://www.gitkraken.com
+    - id: OpenJS.NodeJS
+      desc: JavaScript runtime
+      url: https://nodejs.org
+    - id: Python.Python.3.12
+      desc: Python 3.12
+      url: https://www.python.org
+    - id: Spotify.Spotify
+      desc: Music streaming
+      url: https://www.spotify.com
+    # optional: true = offered at `chezmoi init`, installed only if picked
+    - id: GitHub.Copilot
+      optional: true
+      desc: Copilot CLI, AI coding agent in the terminal
+      url: https://github.com/github/copilot-cli
+    - id: GitHub.CopilotApp
+      optional: true
+      desc: Copilot desktop app for running coding agents
+      url: https://github.com/features/preview/github-app
+    - id: OpenAI.ChatGPT
+      optional: true
+      desc: ChatGPT desktop app
+      url: https://chatgpt.com
+    - id: Greenshot.Greenshot
+      optional: true
+      desc: Screenshot tool with annotation
+      url: https://getgreenshot.org
   remove:
     - id: Microsoft.OneDrive   # Flagged (not auto-removed) on non-work machines

@@ -11,22 +11,51 @@
 {{- if .is_gaming }}
 # gaming.yaml hash: {{ include "../packages/gaming.yaml" | sha256sum }}
 {{- end }}
+# picker hash:      {{ include "../scripts/pick-optional-packages.ps1" | sha256sum }}
+{{- $picks := joinPath .chezmoi.homeDir ".config" "dotfiles" "optional-packages.txt" }}
+# picks hash:       {{ if stat $picks }}{{ include $picks | sha256sum }}{{ else }}none{{ end }}
 #Requires -Version 7.0
 
 $ErrorActionPreference = 'Stop'
 
 $Profile_    = "{{ .profile }}"
 $PackagesDir = Join-Path "{{ .chezmoi.sourceDir }}" "../packages"
+$Picker      = Join-Path "{{ .chezmoi.sourceDir }}" "../scripts/pick-optional-packages.ps1"
+$PicksFile   = Join-Path $HOME ".config\dotfiles\optional-packages.txt"
+$YamlFiles   = @(
+    (Join-Path $PackagesDir "common.yaml")
+{{- if .is_work }}
+    (Join-Path $PackagesDir "work.yaml")
+{{- else }}
+    (Join-Path $PackagesDir "personal.yaml")
+{{- end }}
+{{- if .is_gaming }}
+    (Join-Path $PackagesDir "gaming.yaml")
+{{- end }}
+)
+$NotPicked   = [System.Collections.Generic.List[string]]::new()
 
 function Write-Log { param([string]$Msg) Write-Host "[packages] $Msg" }
+
+# Ask about optional packages that have no saved answer yet (first run, or newly added ones)
+if (-not $env:DOTFILES_PACKAGES_PLAN -and -not $env:CI) {
+    & $Picker -YamlFiles $YamlFiles -PicksFile $PicksFile -OnlyIfNeeded
+}
+$Optional = @()
+if (Test-Path $PicksFile) {
+    $Optional = @(Get-Content $PicksFile | ForEach-Object Trim | Where-Object { $_ -and $_ -notmatch '^[#!]' })
+}
 
 # ─── winget helper ────────────────────────────────────────────────────────────
 function Install-WingetPackage {
     param([string]$Id)
-    Write-Log "Checking $Id..."
     $installed = winget list --id $Id --exact 2>&1
     if ($LASTEXITCODE -eq 0 -and ($installed -match [regex]::Escape($Id))) {
         Write-Log "SKIP: $Id (already installed)"
+        return
+    }
+    if ($env:DOTFILES_PACKAGES_PLAN) {
+        Write-Log "WOULD INSTALL: $Id"
         return
     }
     Write-Log "Installing $Id..."
@@ -43,25 +72,23 @@ function Install-FromYaml {
         Write-Log "WARN: $YamlFile not found, skipping."
         return
     }
-    $packages = yq e '.winget.packages[].id' $YamlFile 2>$null
+    $packages = yq e '.winget.packages[] | select(.optional != true) | .id' $YamlFile 2>$null
     foreach ($id in $packages) {
         if ([string]::IsNullOrWhiteSpace($id)) { continue }
         Install-WingetPackage -Id $id
+    }
+    $optionalIds = yq e '.winget.packages[] | select(.optional == true) | .id + "|" + .desc' $YamlFile 2>$null
+    foreach ($entry in $optionalIds) {
+        if ([string]::IsNullOrWhiteSpace($entry)) { continue }
+        $id, $desc = $entry -split '\|', 2
+        if ($id -in $Optional) { Install-WingetPackage -Id $id } else { $NotPicked.Add(('{0,-36} {1}' -f $id, $desc)) }
     }
 }
 
 # ─── Main ─────────────────────────────────────────────────────────────────────
 Write-Log "Installing packages for profile: $Profile_"
 
-Install-FromYaml (Join-Path $PackagesDir "common.yaml")
-{{- if .is_work }}
-Install-FromYaml (Join-Path $PackagesDir "work.yaml")
-{{- else }}
-Install-FromYaml (Join-Path $PackagesDir "personal.yaml")
-{{- end }}
-{{- if .is_gaming }}
-Install-FromYaml (Join-Path $PackagesDir "gaming.yaml")
-{{- end }}
+foreach ($yaml in $YamlFiles) { Install-FromYaml $yaml }
 
 # Refresh PATH after installs
 $env:PATH = [System.Environment]::GetEnvironmentVariable('PATH', 'Machine') + ';' +
@@ -69,13 +96,24 @@ $env:PATH = [System.Environment]::GetEnvironmentVariable('PATH', 'Machine') + ';
 
 # ─── PowerShell modules ───────────────────────────────────────────────────────
 if (-not (Get-Module -ListAvailable -Name Microsoft.WinGet.Client)) {
-    Write-Log "Installing Microsoft.WinGet.Client PowerShell module..."
-    Install-Module Microsoft.WinGet.Client -Scope CurrentUser -Force -Repository PSGallery
+    if ($env:DOTFILES_PACKAGES_PLAN) {
+        Write-Log "WOULD INSTALL: Microsoft.WinGet.Client PowerShell module"
+    } else {
+        Write-Log "Installing Microsoft.WinGet.Client PowerShell module..."
+        Install-Module Microsoft.WinGet.Client -Scope CurrentUser -Force -Repository PSGallery
+    }
 } else {
     Write-Log "SKIP: Microsoft.WinGet.Client already installed"
 }
 
-Write-Log "Package installation complete."
+Write-Log $(if ($env:DOTFILES_PACKAGES_PLAN) { "Plan complete (nothing installed)." } else { "Package installation complete." })
+
+if ($NotPicked.Count -gt 0) {
+    Write-Log ""
+    Write-Log "Optional packages not picked:"
+    foreach ($line in $NotPicked) { Write-Log "  $line" }
+    Write-Log "To pick: dotfiles-pick"
+}
 
 # ─── Report flagged removals ──────────────────────────────────────────────────
 Write-Log ""

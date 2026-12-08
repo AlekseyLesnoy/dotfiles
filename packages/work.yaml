@@ -7,29 +7,45 @@ brew:
   taps:
     - hashicorp/tap
   formulae:
-    - kubectl
-    - helm
-    - hashicorp/tap/terraform
-    - hashicorp/tap/vault
-    - docker
+    - kubectl                   # Kubernetes CLI, https://kubernetes.io/docs/reference/kubectl/
+    - helm                      # Kubernetes package manager, https://helm.sh
+    - hashicorp/tap/terraform   # infrastructure as code, https://www.terraform.io
+    - hashicorp/tap/vault       # secrets management, https://www.vaultproject.io
+    - docker                    # Docker CLI, https://www.docker.com
   casks:
-    - docker
-    - slack
-    - zoom
-    - notion
+    - docker   # Docker Desktop, https://www.docker.com/products/docker-desktop/
+    - slack    # team chat, https://slack.com
+    - zoom     # video meetings, https://zoom.us
+    - notion   # notes and docs workspace, https://www.notion.com
 
 apt:
   packages:
-    - kubectl
+    - kubectl   # Kubernetes CLI, https://kubernetes.io/docs/reference/kubectl/
 
 winget:
   packages:
     - id: Kubernetes.kubectl
+      desc: Kubernetes CLI
+      url: https://kubernetes.io/docs/reference/kubectl/
     - id: Helm.Helm
+      desc: Kubernetes package manager
+      url: https://helm.sh
     - id: Hashicorp.Terraform
+      desc: Infrastructure as code
+      url: https://www.terraform.io
     - id: SlackTechnologies.Slack
+      desc: Team chat
+      url: https://slack.com
     - id: Zoom.Zoom
+      desc: Video meetings
+      url: https://zoom.us
     - id: Notion.Notion
+      desc: Notes and docs workspace
+      url: https://www.notion.com
     - id: Docker.DockerDesktop
+      desc: Containers, Docker engine and GUI
+      url: https://www.docker.com/products/docker-desktop/
     - id: davidegiacometti.VisualStudioForCmdPal
+      desc: Command Palette extension, opens Visual Studio recents
+      url: https://github.com/davidegiacometti/CmdPal-Extensions
   remove: []
