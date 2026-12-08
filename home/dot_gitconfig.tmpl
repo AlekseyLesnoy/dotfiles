@@ -47,6 +47,15 @@
 {{ end }}
 
 [gpg]
+{{- if eq .chezmoi.os "windows" }}
+{{-   $gpg := joinPath (env "ProgramFiles") "Git" "usr" "bin" "gpg.exe" }}
+    # Git for Windows bundles gpg (holding the signing key) but doesn't put it on PATH
+    program = {{ if stat $gpg }}{{ $gpg | replace "\\" "/" }}{{ else }}gpg{{ end }}
+{{- else if eq .chezmoi.os "darwin" }}
+    # Full path: apps launched from the Dock don't get Homebrew's PATH
+    program = {{ if stat "/opt/homebrew/bin/gpg" }}/opt/homebrew/bin/gpg{{ else if stat "/usr/local/bin/gpg" }}/usr/local/bin/gpg{{ else }}gpg{{ end }}
+{{- else }}
     program = gpg
+{{- end }}
 [commit]
     gpgsign = true

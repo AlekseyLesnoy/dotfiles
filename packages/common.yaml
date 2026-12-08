@@ -19,6 +19,7 @@ brew:
     - gh            # GitHub CLI, https://cli.github.com
     - zinit         # zsh plugin manager, https://github.com/zdharma-continuum/zinit
     - hyperfine     # command benchmarking, https://github.com/sharkdp/hyperfine
+    - gnupg         # gpg for signed commits, https://gnupg.org
   casks:
     - 1password                       # password manager, https://1password.com
     - visual-studio-code              # code editor, https://code.visualstudio.com
@@ -46,6 +47,7 @@ apt:
     - curl              # HTTP client, https://curl.se
     - wget              # file downloader, https://www.gnu.org/software/wget/
     - unzip             # zip extractor, https://infozip.sourceforge.net
+    - gnupg             # gpg for signed commits, https://gnupg.org
 
 winget:
   packages:
