@@ -16,4 +16,5 @@ winget:
   packages:
     - id: Valve.Steam
     - id: Discord.Discord
+    - id: SteelSeries.GG
   remove: []
