@@ -5,6 +5,8 @@
 # common.yaml hash: {{ include "../packages/common.yaml" | sha256sum }}
 {{- if .is_work }}
 # work.yaml hash:   {{ include "../packages/work.yaml" | sha256sum }}
+{{- else }}
+# personal.yaml hash: {{ include "../packages/personal.yaml" | sha256sum }}
 {{- end }}
 {{- if .is_gaming }}
 # gaming.yaml hash: {{ include "../packages/gaming.yaml" | sha256sum }}
@@ -54,6 +56,8 @@ Write-Log "Installing packages for profile: $Profile_"
 Install-FromYaml (Join-Path $PackagesDir "common.yaml")
 {{- if .is_work }}
 Install-FromYaml (Join-Path $PackagesDir "work.yaml")
+{{- else }}
+Install-FromYaml (Join-Path $PackagesDir "personal.yaml")
 {{- end }}
 {{- if .is_gaming }}
 Install-FromYaml (Join-Path $PackagesDir "gaming.yaml")

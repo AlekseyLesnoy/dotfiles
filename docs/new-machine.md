@@ -129,6 +129,8 @@ Add gaming profile? (packages/gaming.yaml)
 - work: kubectl, Helm, Terraform, Slack, Zoom, work git identity
 - gaming: Steam, Discord, SteelSeries GG, etc.
 
+Non-work machines also get `packages/personal.yaml` (e.g. Dropbox) automatically.
+
 Hostname is auto-detected from the machine name. Email is pulled from 1Password (`op://Personal/github.com/login`).
 
 [↑ Back to top](#table-of-contents)

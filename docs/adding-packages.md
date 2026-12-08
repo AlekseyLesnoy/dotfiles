@@ -19,10 +19,11 @@ This guide explains how to add, update, remove, and upgrade packages from the do
 packages/
 ├── common.yaml   # Installed on every machine
 ├── gaming.yaml   # Added when is_gaming = true
+├── personal.yaml # Added when is_work = false (home machines)
 └── work.yaml     # Added when is_work = true
 ```
 
-Profiles stack: `common` always installs, `work` and `gaming` are independent add-ons.
+Profiles stack: `common` always installs, `work` and `gaming` are independent add-ons. `personal` installs automatically on every non-work machine, for apps that belong at home but aren't gaming (e.g. Dropbox).
 
 [↑ Back to top](#table-of-contents)
 
@@ -58,7 +59,7 @@ winget show --id <exact-id> --exact
 
 ### 2. Add to the appropriate YAML file
 
-Edit `packages/common.yaml`, `packages/gaming.yaml`, or `packages/work.yaml`.
+Edit `packages/common.yaml`, `packages/personal.yaml`, `packages/gaming.yaml`, or `packages/work.yaml`.
 
 **Example — adding `ripgrep` to common:**
 ```yaml

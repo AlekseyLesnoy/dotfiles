@@ -80,7 +80,7 @@ Available in all `.tmpl` files: `.profile`, `.hostname`, `.email`, `.is_work`, `
 
 ### Machine profiles
 
-`common` packages install on every machine. `is_work` and `is_gaming` are independent flags that stack `packages/work.yaml` and `packages/gaming.yaml` on top. `.profile` is a display-only label (e.g. `common+work+gaming`); branch on the flags, never on `.profile`.
+`common` packages install on every machine. `is_work` and `is_gaming` are independent flags that stack `packages/work.yaml` and `packages/gaming.yaml` on top; `packages/personal.yaml` installs whenever `is_work` is false (no flag of its own). `.profile` is a display-only label (e.g. `common+work+gaming`); branch on the flags, never on `.profile`.
 
 ### Package management pattern
 

@@ -70,6 +70,7 @@ irm https://raw.githubusercontent.com/AlekseyLesnoy/dotfiles/main/bootstrap/boot
 | (none)     |             | Developer baseline, all machines           |
 | `work`     | `is_work`   | Work tools (corp VPN, extra git identity)  |
 | `gaming`   | `is_gaming` | Gaming tools (Steam, game launchers)       |
+| `personal` | `is_work` = false | Home-only apps (Dropbox), automatic  |
 
 To change add-ons after initial setup:
 ```bash

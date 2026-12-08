@@ -1,0 +1,18 @@
+meta:
+  profile: personal
+
+# Applied in addition to common.yaml on every machine where is_work = false
+
+brew:
+  taps: []
+  formulae: []
+  casks:
+    - dropbox
+
+apt:
+  packages: []
+
+winget:
+  packages:
+    - id: Dropbox.Dropbox
+  remove: []

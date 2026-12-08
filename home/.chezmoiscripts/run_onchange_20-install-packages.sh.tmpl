@@ -6,6 +6,8 @@
 # common.yaml hash: {{ include "../packages/common.yaml" | sha256sum }}
 {{- if .is_work }}
 # work.yaml hash:   {{ include "../packages/work.yaml" | sha256sum }}
+{{- else }}
+# personal.yaml hash: {{ include "../packages/personal.yaml" | sha256sum }}
 {{- end }}
 {{- if .is_gaming }}
 # gaming.yaml hash: {{ include "../packages/gaming.yaml" | sha256sum }}
@@ -105,6 +107,8 @@ fi
 install_from_yaml "${PACKAGES_DIR}/common.yaml"
 {{- if .is_work }}
 install_from_yaml "${PACKAGES_DIR}/work.yaml"
+{{- else }}
+install_from_yaml "${PACKAGES_DIR}/personal.yaml"
 {{- end }}
 {{- if .is_gaming }}
 install_from_yaml "${PACKAGES_DIR}/gaming.yaml"
