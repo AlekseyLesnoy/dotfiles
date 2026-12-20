@@ -174,9 +174,8 @@ if ! is_phase_done "yq_install"; then
                 aarch64) yq_arch="arm64" ;;
                 *)        yq_arch="amd64" ;;
             esac
-            YQ_VERSION="$(curl -fsSL https://api.github.com/repos/mikefarah/yq/releases/latest | grep '"tag_name"' | cut -d'"' -f4)"
-            run sudo wget -qO /usr/local/bin/yq \
-                "https://github.com/mikefarah/yq/releases/download/${YQ_VERSION}/yq_linux_${yq_arch}"
+            run sudo wget --no-verbose -O /usr/local/bin/yq \
+                "https://github.com/mikefarah/yq/releases/latest/download/yq_linux_${yq_arch}"
             run sudo chmod +x /usr/local/bin/yq
         fi
     else

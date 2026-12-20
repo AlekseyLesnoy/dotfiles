@@ -44,10 +44,10 @@ jobs:
       - uses: actions/checkout@v7
       - name: Install yq
         run: |
-          YQ_VERSION=$(curl -fsSL https://api.github.com/repos/mikefarah/yq/releases/latest | grep '"tag_name"' | cut -d'"' -f4)
-          sudo wget -qO /usr/local/bin/yq \
-            "https://github.com/mikefarah/yq/releases/download/${YQ_VERSION}/yq_linux_amd64"
+          sudo wget --no-verbose -O /usr/local/bin/yq \
+            "https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64"
           sudo chmod +x /usr/local/bin/yq
+          yq --version
       - name: Validate apt IDs
         run: bash .github/scripts/validate-apt-ids.sh
 
@@ -65,7 +65,7 @@ jobs:
             "https://downloads.1password.com/linux/keys/1password.asc"
             "https://get.chezmoi.io"
             "https://starship.rs/install.sh"
-            "https://api.github.com/repos/mikefarah/yq/releases/latest"
+            "https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64"
           )
           for url in "${URLS[@]}"; do
             HTTP_CODE=$(curl -o /dev/null -s -w "%{http_code}" -I "$url")
