@@ -10,6 +10,7 @@ This guide explains how to add, update, remove, and upgrade packages from the do
   - [3. Apply the change](#3-apply-the-change)
 - [Removing a package (flagged removal)](#removing-a-package-flagged-removal)
 - [Upgrading packages](#upgrading-packages)
+- [Pinned versions and installer switches](#pinned-versions-and-installer-switches)
 - [Profile-specific packages](#profile-specific-packages)
 - [Optional packages](#optional-packages)
 - [Staleness checks](#staleness-checks)
@@ -134,6 +135,24 @@ winget upgrade --all --accept-package-agreements --accept-source-agreements
 # macOS / Linux
 brew upgrade
 ```
+
+[↑ Back to top](#table-of-contents)
+
+---
+
+## Pinned versions and installer switches
+
+Winget entries can carry `version` (install that version, then `winget pin` it so `winget upgrade --all` leaves it alone) and `custom` (extra installer switches, passed as `winget install --custom`):
+
+```yaml
+winget:
+  packages:
+    - id: AutoHotkey.AutoHotkey
+      version: 1.1.37.02
+      custom: /U64
+```
+
+To move a pinned package later: `winget pin remove --id <id>`, then bump or drop `version`.
 
 [↑ Back to top](#table-of-contents)
 

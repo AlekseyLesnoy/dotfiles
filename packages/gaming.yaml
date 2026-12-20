@@ -29,6 +29,11 @@ winget:
     - id: Blizzard.BattleNet
       desc: Blizzard game launcher
       url: https://download.battle.net/en-us/desktop
+    - id: AutoHotkey.AutoHotkey
+      version: 1.1.37.02   # last v1.1; unpinned ID installs v2
+      custom: /U64         # installer switch: Unicode 64-bit as default exe
+      desc: Hotkey and macro scripting (v1.1)
+      url: https://www.autohotkey.com
     # optional: true = offered at `chezmoi init`, installed only if picked
     - id: Highresolution.X-MouseButtonControl
       optional: true

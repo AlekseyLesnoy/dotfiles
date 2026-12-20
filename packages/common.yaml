@@ -57,6 +57,9 @@ winget:
     - id: Neovim.Neovim
       desc: Terminal text editor
       url: https://neovim.io
+    - id: BurntSushi.ripgrep.MSVC
+      desc: Fast recursive grep
+      url: https://github.com/BurntSushi/ripgrep
     - id: Microsoft.VisualStudioCode
       desc: Code editor
       url: https://code.visualstudio.com

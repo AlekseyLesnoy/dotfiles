@@ -48,21 +48,28 @@ if (Test-Path $PicksFile) {
 
 # ─── winget helper ────────────────────────────────────────────────────────────
 function Install-WingetPackage {
-    param([string]$Id)
+    param([string]$Id, [string]$Version, [string]$Custom)
     $installed = winget list --id $Id --exact 2>&1
     if ($LASTEXITCODE -eq 0 -and ($installed -match [regex]::Escape($Id))) {
         Write-Log "SKIP: $Id (already installed)"
         return
     }
+    $label = if ($Version) { "$Id $Version" } else { $Id }
     if ($env:DOTFILES_PACKAGES_PLAN) {
-        Write-Log "WOULD INSTALL: $Id"
+        Write-Log "WOULD INSTALL: $label"
         return
     }
-    Write-Log "Installing $Id..."
-    winget install --id $Id --exact --silent --accept-package-agreements --accept-source-agreements
+    Write-Log "Installing $label..."
+    $extra = @()
+    if ($Version) { $extra += '--version', $Version }
+    if ($Custom)  { $extra += '--custom', $Custom }
+    winget install --id $Id --exact --silent --accept-package-agreements --accept-source-agreements @extra
     if ($LASTEXITCODE -ne 0 -and $LASTEXITCODE -ne -1978335189) {
         Write-Warning "winget install $Id exited with code $LASTEXITCODE"
+        return
     }
+    # Pin so `winget upgrade --all` keeps this version
+    if ($Version) { winget pin add --id $Id --exact --version $Version --force | Out-Null }
 }
 
 # ─── Install from a YAML file ────────────────────────────────────────────────
@@ -72,16 +79,18 @@ function Install-FromYaml {
         Write-Log "WARN: $YamlFile not found, skipping."
         return
     }
-    $packages = yq e '.winget.packages[] | select(.optional != true) | .id' $YamlFile 2>$null
-    foreach ($id in $packages) {
-        if ([string]::IsNullOrWhiteSpace($id)) { continue }
-        Install-WingetPackage -Id $id
+    $fields = '.id + "|" + (.version // "") + "|" + (.custom // "") + "|" + (.desc // "")'
+    $packages = yq e ".winget.packages[] | select(.optional != true) | $fields" $YamlFile 2>$null
+    foreach ($entry in $packages) {
+        if ([string]::IsNullOrWhiteSpace($entry)) { continue }
+        $id, $version, $custom, $null = $entry -split '\|', 4
+        Install-WingetPackage -Id $id -Version $version -Custom $custom
     }
-    $optionalIds = yq e '.winget.packages[] | select(.optional == true) | .id + "|" + .desc' $YamlFile 2>$null
+    $optionalIds = yq e ".winget.packages[] | select(.optional == true) | $fields" $YamlFile 2>$null
     foreach ($entry in $optionalIds) {
         if ([string]::IsNullOrWhiteSpace($entry)) { continue }
-        $id, $desc = $entry -split '\|', 2
-        if ($id -in $Optional) { Install-WingetPackage -Id $id } else { $NotPicked.Add(('{0,-36} {1}' -f $id, $desc)) }
+        $id, $version, $custom, $desc = $entry -split '\|', 4
+        if ($id -in $Optional) { Install-WingetPackage -Id $id -Version $version -Custom $custom } else { $NotPicked.Add(('{0,-36} {1}' -f $id, $desc)) }
     }
 }
 
