@@ -60,6 +60,9 @@ winget:
     - id: BurntSushi.ripgrep.MSVC
       desc: Fast recursive grep
       url: https://github.com/BurntSushi/ripgrep
+    - id: koalaman.shellcheck
+      desc: Shell script static analysis
+      url: https://www.shellcheck.net
     - id: Microsoft.VisualStudioCode
       desc: Code editor
       url: https://code.visualstudio.com

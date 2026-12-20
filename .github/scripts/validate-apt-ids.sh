@@ -24,7 +24,7 @@ for yaml_file in packages/*.yaml; do
 
     # Check required top-level keys
     for key in meta brew apt winget; do
-        if yq e ".${key}" "$yaml_file" 2>/dev/null | grep -q 'null'; then
+        if yq e ".${key}" "$yaml_file" 2>/dev/null | grep 'null' >/dev/null; then
             echo "  WARN: $yaml_file missing key: $key" >&2
         fi
     done

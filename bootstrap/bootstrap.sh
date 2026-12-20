@@ -147,7 +147,7 @@ if ! is_phase_done "op_auth"; then
         log "[CI] Skipping 1Password authentication."
     elif command -v op &>/dev/null; then
         # Check if any account is already listed
-        if ! op account list 2>/dev/null | grep -q .; then
+        if ! op account list 2>/dev/null | grep . >/dev/null; then
             log "Adding 1Password account (follow prompts)..."
             run op account add
         else

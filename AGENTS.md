@@ -13,6 +13,16 @@ Run the cheapest checks first.
 export CI=1 PATH="$PWD/tests/stubs:$PATH"
 chezmoi apply --dry-run --source home/ --config tests/stubs/chezmoi-ci.toml --no-tty --force
 ```
+On Windows, run the dry-run from PowerShell:
+```powershell
+$previousCI = $env:CI
+try {
+    $env:CI = '1'
+    chezmoi apply --dry-run --source home/ --config tests/stubs/chezmoi-ci.toml --no-pager --no-tty --force
+} finally {
+    $env:CI = $previousCI
+}
+```
 `CI=1` is what keeps this offline: every `onepasswordRead` is guarded by `env "CI"`. The `tests/stubs/op` stub is a bash script with no `.exe`, so on Windows chezmoi skips it and resolves the real `op.exe` — without `CI=1` the dry-run reads real secrets from 1Password.
 
 **2. Lint the file type you touched**
@@ -30,8 +40,16 @@ yq e '.' packages/common.yaml                   # YAML sanity
 find . -name "*.sh" | xargs shellcheck --severity=warning
 bash .github/scripts/validate-apt-ids.sh --dry-run
 
-# PowerShell (Windows)
-Get-ChildItem -Recurse -Filter "*.ps1" | Invoke-ScriptAnalyzer -Severity Warning,Error -Settings PSScriptAnalyzerSettings.psd1
+# PowerShell (Windows, use yq.exe directly for YAML validation)
+Get-ChildItem packages/*.yaml | ForEach-Object {
+    yq e '.' $_.FullName | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "Invalid YAML: $($_.Name)" }
+}
+$shellFiles = @(git ls-files --cached --others --exclude-standard -- '*.sh')
+shellcheck --severity=warning @shellFiles
+git ls-files --cached --others --exclude-standard -- '*.ps1' | ForEach-Object {
+    Invoke-ScriptAnalyzer -Path $_ -Severity Warning,Error -Settings PSScriptAnalyzerSettings.psd1
+}
 ```
 
 ### When touching packages
@@ -45,7 +63,7 @@ pwsh .github/scripts/validate-winget-ids.ps1     # winget
 
 ### When touching bootstrap or `.chezmoiscripts/`
 
-**5. Docker tests** (slow, but catches real bootstrap issues)
+**5. Docker tests** (run in CI; run locally when Docker is available)
 ```bash
 # Bootstrap idempotency
 docker build -f tests/docker/Dockerfile.ubuntu-bootstrap -t dotfiles-ubuntu-bootstrap . && docker run --rm dotfiles-ubuntu-bootstrap
@@ -55,6 +73,11 @@ docker build -f tests/docker/Dockerfile.chezmoi-template -t dotfiles-chezmoi-tem
 ```
 
 For dotfile edits, steps 1–2 are enough before committing; CI runs the rest.
+
+### Automated Windows sessions
+
+- Use `chezmoi diff --no-pager` to bypass a session's `PAGER=cat` setting. PowerShell aliases are unavailable to external processes.
+- If Git reports `fsmonitor_ipc__send_query`, use `git -c core.fsmonitor=false status` (or the corresponding Git command) for that invocation. Codex's sandbox can block the monitor's IPC even when the daemon is healthy.
 
 ## Architecture
 
