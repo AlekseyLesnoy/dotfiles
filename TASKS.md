@@ -39,6 +39,7 @@
 - [x] .chezmoiscripts/run_onchange_20-install-packages.sh.tmpl
 - [x] .chezmoiscripts/run_onchange_20-install-packages.ps1.tmpl
 - [x] Install Hex on Windows via its official installer
+- [x] Configure Hex's multilingual speech model and recording indicator
 - [ ] Move Hex into the package list when a WinGet package becomes available
 - [x] .chezmoiscripts/run_onchange_30-configure-shell.sh
 - [x] .chezmoiscripts/run_onchange_99-report.sh.tmpl
